@@ -42,6 +42,10 @@ output "dx_lags_provider_name" {
   description = "Map of provider_name values across all dx_lags, keyed the same as var.dx_lags"
   value       = { for k, v in aws_dx_lag.dx_lags : k => v.provider_name if v.provider_name != null && length(v.provider_name) > 0 }
 }
+output "dx_lags_rate_limiter_status" {
+  description = "Map of rate_limiter_status values across all dx_lags, keyed the same as var.dx_lags"
+  value       = { for k, v in aws_dx_lag.dx_lags : k => v.rate_limiter_status if v.rate_limiter_status != null && length(v.rate_limiter_status) > 0 }
+}
 output "dx_lags_region" {
   description = "Map of region values across all dx_lags, keyed the same as var.dx_lags"
   value       = { for k, v in aws_dx_lag.dx_lags : k => v.region if v.region != null && length(v.region) > 0 }
